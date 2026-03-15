@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayza Atgawez - Explorer</title>
+  <link rel="stylesheet" href="manage.css"> <script defer src="script.js"></script>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <img src="logo.png" alt="Logo" class="logo">
+      <span>Ayza Atgawez</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Reports & Queries</a>
+      <a href="manage.html">Manage Brides</a>
+      <a href="report.html">Generate Report</a>
+      <a href="addbride.html">Add Bride</a>
+      <a href="addvendor.html">Add Vendor</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Wedding Planner Database Explorer</h2>
+    
+    <div class="selector-box">
+      <label for="category" style="font-weight: bold; color: var(--accent);">Search Category:</label>
+      <select id="category">
+        <option value="">-- Select Category --</option>
+        <option value="guests">Guest Related</option>
+        <option value="vendors">Vendors & Appointments</option>
+        <option value="gehaz">Gehaz Items</option>
+        <option value="checklist">Wedding Checklist</option>
+        <option value="reviews">Reviews</option>
+      </select>
+
+      <label for="query" style="font-weight: bold; color: var(--accent); margin-top: 15px; display: block;">Specific Query:</label>
+      <select id="query">
+        <option value="">-- Select a Query --</option>
+      </select>
+
+      <button onclick="runQuery()" style="margin-top: 20px; width: 100%;">Run Query</button>
+    </div>
+
+    <div class="results-container">
+      <h3 id="queryTitle" style="margin-top: 30px; display: none;">Query Results</h3>
+      <table id="resultTable">
+        </table>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayza Atgawez - Master Report</title>
+  <link rel="stylesheet" href="manage.css"> <script defer src="Report.js"></script>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <img src="logo.png" alt="Logo" class="logo">
+      <span>Ayza Atgawez</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Reports & Queries</a>
+      <a href="manage.html">Manage Brides</a>
+      <a href="report.html" class="active">Master Report</a>
+      <a href="addbride.html">Add Bride</a>
+      <a href="addvendor.html">Add Vendor</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Master Wedding Report</h2>
+
+    <section>
+      <h3>General Platform Summary</h3>
+      <div class="results-container">
+        <table id="resultTable">
+          </table>
+      </div>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid #fce4ec; margin: 40px 0;">
+
+    <section>
+      <h3>Bride-specific Details</h3>
+      <div class="selector-box">
+        <label for="brideSelect" style="font-weight: bold; color: var(--accent);">Select Bride to View:</label>
+        <select id="brideSelect">
+          <option value="">-- Select Bride --</option>
+        </select>
+      </div>
+
+      <div class="results-container">
+        <table id="brideTable">
+          </table>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

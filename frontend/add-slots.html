@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Vendor Slots</title>
+  <link rel="stylesheet" href="manage.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+ <nav class="top-nav">
+  <div class="nav-brand">
+    <img src="logo.png" alt="Logo" class="logo">
+    <span>Ayza Atgawez</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Reports & Queries</a>
+    <a href="manage.html">Manage Brides</a>
+    <a href="addbride.html">Add Bride</a>
+    <a href="addvendor.html" class="active">Add Vendor</a>
+  </div>
+</nav>
+
+  <div class="container">
+    <h2>Add Availability Slots</h2>
+    <p id="vendorInfo"></p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="slot_date">
+      </div>
+
+      <div class="form-group">
+        <label>Start Time</label>
+        <input type="time" id="start_time">
+      </div>
+
+      <div class="form-group">
+        <label>End Time</label>
+        <input type="time" id="end_time">
+      </div>
+    </div>
+
+    <button class="primary-btn" onclick="saveSlot()">Add Slot</button>
+  </div>
+
+  <script>
+    // Get vendor ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const vendor_id = params.get("vendor_id");
+
+    document.getElementById("vendorInfo").innerText =
+      vendor_id ? `Vendor ID: ${vendor_id}` : "No vendor selected";
+
+    async function saveSlot() {
+      if (!vendor_id) {
+        alert("Vendor missing");
+        return;
+      }
+
+  
+      const start_time_val = document.getElementById("start_time").value + ":00";
+      const end_time_val = document.getElementById("end_time").value + ":00";
+
+      const payload = {
+        vendor_id,
+        slot_date: document.getElementById("slot_date").value,
+        start_time: start_time_val,
+        end_time: end_time_val
+      };
+
+
+      if (!payload.slot_date || !payload.start_time || !payload.end_time) {
+        alert("Fill all fields");
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/slot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert(data.message);
+          // Clear inputs
+          document.getElementById("slot_date").value = "";
+          document.getElementById("start_time").value = "";
+          document.getElementById("end_time").value = "";
+        } else {
+          alert("Error: " + data.error);
+        }
+      } catch (err) {
+        alert("Request failed: " + err.message);
+      }
+    }
+  </script>
+
+</body>
+</html>

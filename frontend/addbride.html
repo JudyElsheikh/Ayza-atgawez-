@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayza Atgawez - Add Bride</title>
+  <link rel="stylesheet" href="manage.css">
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-brand">
+    <img src="logo.png" alt="Logo" class="logo">
+    <span>Ayza Atgawez</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Reports & Queries</a>
+    <a href="manage.html">Manage Brides</a>
+    <a href="addbride.html" class="active">Add Bride</a>
+    <a href="addvendor.html">Add Vendor</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h2>Register New Bride</h2>
+  <div class="form-grid">
+    <div class="form-group"><label>Full Name</label><input id="bride_name" placeholder="Enter name"></div>
+    <div class="form-group"><label>Email Address</label><input id="bride_email" type="email" placeholder="email@example.com"></div>
+    <div class="form-group"><label>Phone Number</label><input id="bride_phone" placeholder="01xxxxxxxxx"></div>
+    <div class="form-group"><label>Password</label><input id="bride_password" type="password" placeholder="********"></div>
+    <div class="form-group"><label>Wedding Date</label><input id="bride_date" type="date"></div>
+    <div class="form-group"><label>Gehaz Budget (EGP)</label><input id="bride_gehaz" type="number" placeholder="300000"></div>
+    <div class="form-group"><label>Estimated Guest Count</label><input id="bride_guests" type="number" placeholder="200"></div>
+  </div>
+  <button class="primary-btn" onclick="saveBride()">Create Bride Account</button>
+</div>
+
+<script>
+async function saveBride() {
+  const name = document.getElementById('bride_name').value;
+  const email = document.getElementById('bride_email').value;
+  const pass = document.getElementById('bride_password').value;
+  const date = document.getElementById('bride_date').value;
+
+  // Detailed validation to find the culprit
+  if (!name) return alert("Please fill in the Name.");
+  if (!email) return alert("Please fill in the Email.");
+  if (!pass) return alert("Please fill in the Password.");
+  if (!date) return alert("Please fill in the Wedding Date.");
+
+  const payload = {
+    name, email, password: pass,
+    phone: document.getElementById('bride_phone').value,
+    wedding_date: date,
+    gehaz_budget: +document.getElementById('bride_gehaz').value || 0,
+    total_guest_count: +document.getElementById('bride_guests').value || 0
+  };
+
+  try {
+    const res = await fetch('/api/bride', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      alert(await res.text());
+      window.location.href = 'manage.html';
+    } else {
+      alert("Server Error: " + await res.text());
+    }
+  } catch (err) {
+    alert("Connection error: " + err.message);
+  }
+}
+</script>
+</body>
+</html>

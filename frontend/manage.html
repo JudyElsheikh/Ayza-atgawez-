@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayza Atgawez - Management</title>
+  <link rel="stylesheet" href="manage.css">
+  <script defer src="manage.js"></script>
+</head>
+<body>
+
+ <nav class="top-nav">
+  <div class="nav-brand">
+    <img src="Logo.png" alt="Logo" class="logo">
+    <span>Ayza Atgawez</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Reports & Queries</a>
+    <a href="manage.html" class="active">Manage Brides</a>
+    <a href ="report.html">Generate Report</a>
+    <a href="addbride.html">Add Bride</a>
+    <a href="addvendor.html">Add Vendor</a>
+  </div>
+</nav>
+<div class="container">
+  <h2>Bride Management Portal</h2>
+
+  <div class="selector-box">
+    <label for="brideSelect">Active Bride:</label>
+    <select id="brideSelect"></select>
+  </div>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="showSection('editBrideSection', this)">Profile</button>
+    <button class="tab-btn" onclick="showSection('guestSection', this)">Guests</button>
+    <button class="tab-btn" onclick="showSection('gehazSection', this)">Gehaz</button>
+    <button class="tab-btn" onclick="showSection('weddingSection', this)">Checklist</button>
+    <button class="tab-btn" onclick="showSection('bookingSection', this)">Book Vendor</button>
+  </nav>
+
+  <section id="editBrideSection" class="tab-content">
+    <h3>Edit Bride Profile</h3>
+    <div class="form-grid">
+      <input id="name" placeholder="Name">
+      <input id="email" placeholder="Email">
+      <input id="phone" placeholder="Phone">
+      <input id="wedding_date" type="date">
+      <input id="gehaz_budget" type="number" placeholder="Gehaz Budget">
+      <input id="total_guest_count" type="number" placeholder="Total Guests">
+    </div>
+    <button class="primary-btn" onclick="updateBride()">Update Profile</button>
+    <button class="danger-btn" onclick="deleteBride()">Delete Bride</button>
+  </section>
+
+  <section id="guestSection" class="tab-content hidden">
+    <h3>Guest Management</h3>
+    <div class="add-form">
+      <input id="guest_name" placeholder="Guest Name">
+      <input id="guest_email" placeholder="Guest Email">
+      <select id="guest_rsvp">
+        <option>PENDING</option>
+        <option>CONFIRMED</option>
+        <option>DECLINED</option>
+      </select>
+      <button onclick="addGuest()">Add Guest</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>RSVP</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="guestTable"></tbody>
+    </table>
+  </section>
+
+  <section id="gehazSection" class="tab-content hidden">
+  <h3>Gehaz Items</h3>
+  <div class="add-form">
+    <input id="gehaz_name" placeholder="Item Name">
+    <select id="gehaz_category">
+      <option value="">Select Category</option>
+      <option value="Essential">Essential</option>
+      <option value="Optional">Optional</option>
+    </select>
+    <input id="gehaz_cost" type="number" placeholder="Cost">
+    <select id="gehaz_status">
+      <option>Purchased</option>
+      <option>Not Purchased</option>
+    </select>
+    <button onclick="addGehaz()">Add Item</button>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Category</th><th>Cost</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="gehazTable"></tbody>
+  </table>
+</section>
+
+  <section id="weddingSection" class="tab-content hidden">
+    <h3>Wedding Checklist</h3>
+    <div class="add-form">
+      <input id="wl_category" placeholder="Category">
+      <input id="wl_cost" type="number" placeholder="Cost">
+      <button onclick="addWeddingList()">Add Item</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Status</th><th>Cost</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="wlTable"></tbody>
+    </table>
+  </section>
+
+  <section id="bookingSection" class="tab-content hidden">
+    <h3>Book a Vendor</h3>
+    <div class="booking-card">
+      <label>Vendor:</label>
+      <select id="vendorSelect" onchange="loadVendorSlots()"></select>
+      <label>Available Slots:</label>
+      <select id="slotSelect"></select>
+      <button class="primary-btn" onclick="bookAppointment()">Confirm Booking</button>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
